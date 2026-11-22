@@ -1,0 +1,65 @@
+{
+  "title": "reMarkable v praxi — Master the Flow",
+  "description": "Přihlaste se na společné online setkání s Danielem Gamrotem a Lacem Bittnerem. Projdeme zkušenosti s výběrem tabletu, každodenní postupy i propojení s dalšími nástroji. Můžete nabídnout vlastní ukázku nebo přijít sledovat a ptát se. Dotazy nám pomohou připravit program. Vyplnění zabere přibližně tři minuty. Setkáme se v neděli 13. prosince 2026 od 9:00 do 10:30 českého času. Setkání je zdarma a otevřené všem, včetně lidí mimo Master the Flow.",
+  "confirmation": "Díky za registraci. Vaše dotazy nám pomohou připravit setkání. Pokud nabízíte ukázku, domluvíme se s vámi na podrobnostech.",
+  "published": false,
+  "date": "2026-12-13",
+  "startTime": "09:00",
+  "durationMinutes": 90,
+  "timezone": "Europe/Prague",
+  "questions": [
+    {
+      "id": "name",
+      "title": "Jméno a příjmení",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "email",
+      "title": "E-mail",
+      "type": "email",
+      "required": true
+    },
+    {
+      "id": "usage",
+      "title": "K čemu reMarkable běžně používáte?",
+      "type": "checkbox",
+      "required": false,
+      "other": true,
+      "options": [
+        "Poznámky ze schůzek a vlastní zápisky",
+        "Plánování dne nebo týdne",
+        "Čtení a poznámky k dokumentům",
+        "Kreslení a promýšlení nápadů",
+        "Propojení s dalšími nástroji",
+        "Zatím ho nepoužívám nebo teprve vybírám"
+      ]
+    },
+    {
+      "id": "offer",
+      "title": "Chcete na setkání něco ukázat?",
+      "type": "radio",
+      "required": true,
+      "options": [
+        "Ano, mám konkrétní ukázku",
+        "Možná, pojďme to probrat",
+        "Přijdu sledovat a diskutovat"
+      ]
+    },
+    {
+      "id": "demo",
+      "title": "Co konkrétně můžete ukázat a k čemu vám to pomáhá?",
+      "type": "paragraph",
+      "required": true,
+      "when": "offer",
+      "help": "Stačí jeden postup, zápisník nebo vlastní šablona. Rozsah ukázky domluvíme podle programu."
+    },
+    {
+      "id": "question",
+      "title": "Na co se chcete zeptat? S čím si nevíte rady nebo co byste chtěli při setkání probrat?",
+      "type": "paragraph",
+      "required": false,
+      "help": "Popište konkrétní situaci. Může jít o výběr zařízení, každodenní používání nebo propojení s dalšími nástroji. Můžete přidat i vzkaz k programu."
+    }
+  ]
+}

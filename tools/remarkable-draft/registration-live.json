@@ -1,0 +1,44 @@
+{
+  "formId": "1XPMXhWsRcY4W7HoSL897nn5DRYTSYLou_H-FaTeqHEU",
+  "editorUrl": "https://docs.google.com/forms/d/1XPMXhWsRcY4W7HoSL897nn5DRYTSYLou_H-FaTeqHEU/edit",
+  "respondentUrl": "https://docs.google.com/forms/d/e/1FAIpQLScLzrPoUPiEiuSTQ1JpHssVlpp-gxy11VM6Uc51E1IbE4mWGw/viewform?usp=header",
+  "published": true,
+  "status": "published; anyone with the link; settings read back in editor; unsigned HTTP200 and visible initial questions verified",
+  "publicReadback": {
+    "status": 200,
+    "finalUrl": "https://docs.google.com/forms/d/e/1FAIpQLScLzrPoUPiEiuSTQ1JpHssVlpp-gxy11VM6Uc51E1IbE4mWGw/viewform?usp=header",
+    "initialQuestionsVerified": 4,
+    "responseSubmitted": false
+  },
+  "settings": {
+    "quiz": false,
+    "limitOneResponse": false,
+    "responseEdits": true,
+    "progressBar": true,
+    "shuffleQuestions": false,
+    "summaryPublic": false,
+    "manualEmailValidation": "Text / Email; actual operand field disappears after saved email validation"
+  },
+  "branching": {
+    "Ano, mám konkrétní ukázku": "Vaše ukázka",
+    "Možná, pojďme to probrat": "Vaše ukázka",
+    "Přijdu sledovat a diskutovat": "Vaše otázka"
+  },
+  "editorReadback": {
+    "questions": 6,
+    "sections": [
+      "common registration",
+      "Vaše ukázka",
+      "Vaše otázka"
+    ],
+    "nativeOther": true,
+    "savedBranches": [
+      "section 2",
+      "section 2",
+      "section 3"
+    ],
+    "anonymousPublicGet": true,
+    "confirmationMatchesSpec": true,
+    "responseSubmission": "NOT SENT"
+  }
+}

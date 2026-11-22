@@ -1,0 +1,49 @@
+{
+  "state": "ready for final release verification",
+  "pending": [],
+  "event": {
+    "id": "evt-2026-12-13-remarkable-v-praxi",
+    "type": "SHOW-AND-TELL",
+    "title": "reMarkable v praxi — online Show & Tell",
+    "date": "2026-12-13",
+    "time_from": "09:00",
+    "time_to": "10:30",
+    "location": "Online",
+    "short": "Praktické ukázky a vaše otázky s Danielem Gamrotem a Lacem Bittnerem. Od každodenních poznámek po propojené postupy.",
+    "description": "Společné online setkání Master the Flow o reMarkable. Začneme zkušenostmi s výběrem tabletu a jednoduchými každodenními postupy, postupně přejdeme k propojením s dalšími nástroji. Mezi ukázkami probereme otázky z registrací. Nabídka vlastní ukázky je dobrovolná; základ programu připraví Daniel a Laco. Akce je zdarma a otevřená všem, včetně lidí mimo Master the Flow.",
+    "program": [
+      {
+        "time": "09:00–09:10",
+        "label": "Proč reMarkable a podle čeho vybírat tablet"
+      },
+      {
+        "time": "09:10–10:12",
+        "label": "Praktické postupy od jednoduchých po složitější, dvě průběžná Q&A"
+      },
+      {
+        "time": "10:12–10:27",
+        "label": "Danielovy navazující scénáře a uzavření"
+      },
+      {
+        "time": "10:27–10:30",
+        "label": "Časová rezerva"
+      }
+    ],
+    "registration_url": "https://docs.google.com/forms/d/e/1FAIpQLScLzrPoUPiEiuSTQ1JpHssVlpp-gxy11VM6Uc51E1IbE4mWGw/viewform?usp=header",
+    "registration_page_url": "/show-and-tell/remarkable/",
+    "portal_hidden": false,
+    "is_paid": false,
+    "price": null,
+    "discount_code": null,
+    "detail_url": "/show-and-tell/remarkable/",
+    "recording_url": null,
+    "recording_password": null,
+    "links": [
+      {
+        "url": "https://mastertheflow.cz/show-and-tell/remarkable/",
+        "label": "Program a registrace"
+      }
+    ],
+    "status": null
+  }
+}
