@@ -40,5 +40,40 @@
     "anonymousPublicGet": true,
     "confirmationMatchesSpec": true,
     "responseSubmission": "NOT SENT"
+  },
+  "automation": {
+    "status": "ACTIVE",
+    "scriptId": "1KwFjSq1b0s0yDxZzEt6nX4fOAQlPMxeGX8oqgHAHXecyDPC_3DjAUibG",
+    "calendarId": "primary",
+    "eventId": "0gi2ma54v1qrkfvlkn18htnps5",
+    "meetConfigured": true,
+    "activatedAt": "2026-11-22T20:25:49.192Z",
+    "oauthScopes": [
+      "forms.currentonly",
+      "calendar.events.owned",
+      "script.scriptapp"
+    ],
+    "statusReport": {
+      "formIdMatches": true,
+      "eventIdMatches": true,
+      "meetConfigured": true,
+      "formOpen": true,
+      "guestPrivacyProtected": true,
+      "managedTriggerCount": 2,
+      "submitTriggers": 1,
+      "reconciliationTriggers": 1,
+      "activatedAt": "2026-11-22T20:25:49.192Z",
+      "confirmationMatches": true
+    },
+    "triggers": {
+      "onRemarkableRegistrationSubmit": "form submit",
+      "reconcileRemarkableRegistrations": "every 6 hours"
+    },
+    "source": "registration-automation.js",
+    "sourceSHA256": "b8b5af637fb3339aeb4ad84a7ba8161db3fe134048c9f5383da77019e5102d7d",
+    "confirmation": "Díky za registraci. Na zadaný e-mail vám přijde pozvánka do kalendáře s odkazem na Google Meet. Pokud nabízíte ukázku, domluvíme se s vámi na podrobnostech.",
+    "realSubmissionTested": false,
+    "inboxDeliveryTested": false,
+    "historicalResponsesReplayed": false
   }
 }

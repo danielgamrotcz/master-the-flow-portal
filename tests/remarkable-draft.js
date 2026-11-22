@@ -134,3 +134,4 @@ vm.runInNewContext(client, { document: { getElementById: id => elements[id], que
 assert.equal(elements['usage-other-text'].disabled, false);
 assert.equal(elements['usage-other-text'].required, true);
 console.log('PASS reMarkable draft: unpublished creator, idempotency, branching, email validation, private preview, metadata and public event registration');
+require('./remarkable-invites.js');
