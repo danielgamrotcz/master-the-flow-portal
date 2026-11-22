@@ -9,8 +9,8 @@
     "time_from": "09:00",
     "time_to": "10:30",
     "location": "Online",
-    "short": "Praktické ukázky a vaše otázky s Danielem Gamrotem a Lacem Bittnerem. Od každodenních poznámek po propojené postupy.",
-    "description": "Společné online setkání Master the Flow o reMarkable. Začneme zkušenostmi s výběrem tabletu a jednoduchými každodenními postupy, postupně přejdeme k propojením s dalšími nástroji. Mezi ukázkami probereme otázky z registrací. Nabídka vlastní ukázky je dobrovolná; základ programu připraví Daniel a Laco. Akce je zdarma a otevřená všem, včetně lidí mimo Master the Flow.",
+    "short": "Ukažte, jak používáte reMarkable, nebo se přijďte inspirovat. Program sestavíme z vašich ukázek a otázek.",
+    "description": "Online setkání Master the Flow o reMarkable. Přijďte ukázat, jak ho používáte, nebo se inspirovat ostatními. Program sestavíme podle vašich nabídek a otázek. Začneme zkušenostmi s výběrem tabletu, ukázky seřadíme od jednoduchých po složitější a průběžně bude čas na dotazy. Vlastní ukázka je dobrovolná. Setkání vedou Daniel Gamrot a Laco Bittner. Zdarma pro všechny, včetně lidí mimo Master the Flow.",
     "program": [
       {
         "time": "09:00–09:10",
@@ -18,15 +18,15 @@
       },
       {
         "time": "09:10–10:12",
-        "label": "Praktické postupy od jednoduchých po složitější, dvě průběžná Q&A"
+        "label": "Vaše ukázky a otázky, od jednoduchých po složitější"
       },
       {
         "time": "10:12–10:27",
-        "label": "Danielovy navazující scénáře a uzavření"
+        "label": "Další příklady použití reMarkable"
       },
       {
         "time": "10:27–10:30",
-        "label": "Časová rezerva"
+        "label": "Závěr"
       }
     ],
     "registration_url": "https://docs.google.com/forms/d/e/1FAIpQLScLzrPoUPiEiuSTQ1JpHssVlpp-gxy11VM6Uc51E1IbE4mWGw/viewform?usp=header",
