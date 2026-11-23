@@ -1,6 +1,6 @@
 # Projektové úkoly
 
-Aktualizováno: 2026-10-23
+Aktualizováno: 2026-11-23
 
 Backlog není souhlas začít; Ready vyžaduje schválení a WIP limit je jeden.
 Review obsahuje čerstvé cílené E2E důkazy, Done přijetí. Task neautorizuje
@@ -22,7 +22,83 @@ _Žádné položky._
 
 _Žádné položky._
 
+
 ## Blocked
+
+### TASK-020 — reMarkable v praxi, veřejná akce a registrace
+
+- Approved to start: 2026-11-22 — příprava a běžné zveřejnění akce; následně Daniel schválil commit, push a nasazení. Pokračování: zjednodušit veřejné texty a zdůraznit ukázky účastníků.
+- Started: 2026-11-22
+- Owner: Codex
+- Resumed: 2026-11-22 — Daniel odpověděl „muzes vsechno“ na konkrétní tři Google scopes. Souhlas s tímto autorizačním krokem získaný; pokračovat bez dalšího opakování otázky.
+- Last safe state: Google scopes udělené; automatizace ACTIVE od 2026-11-22T20:25:49.192Z. Živý report všechny příznaky true a triggery 2/1/1, potvrzené samostatným readbackem. Žádná testovací registrace ani pozvánka při instalaci.
+- Resume from: po dodání druhé vlastní testovací adresy provést jedinou označenou registraci a ověřit Calendar pozvání i doručení. Automatizaci znovu neinstalovat. Kód už je commitnutý a pushnutý do task větve; nic znovu nenasazovat.
+- Reopened: 2026-11-22 — Daniel výslovně požádal o automatické pozvánky po přihlášení stejně jako minule. Google Calendar/Meet a aktivace pro nové registrace autorizované; samostatný e-mailový transport, veřejné count API ani zpětné hromadné pozvání nejsou součástí.
+- Outcome: Publikovaná akce s aktivní registrací pro všechny zdarma; jednoduché texty a program podle nabídek účastníků.
+- Risk: high
+- Risk context: chránit registrace, aktuální denní data a trvalost automatické publikace.
+- Verification mode: mixed
+- Verification scope: 13 nevizuálních kontraktů, česká redakce, nezávislá obsahová kontrola a produkční HTTP, zdrojový pin a receipt.
+- Acceptance mode: manual
+- Acceptance scope: původní stránka přijatá a publikace schválená; aktuální redakční korekce je v produkci k Danielovu posouzení.
+- Dependencies: žádný technický blocker; další organizační rozhodnutí jsou v podkladech RELEASE.md.
+- Scope: neděle 13. prosince 2026, 9:00–10:30, zdarma pro všechny. Účastnické ukázky od jednoduchých po složitější, otázky průběžně. Daniel a Laco setkání vedou a podle potřeby doplní vlastní příklady.
+- ExecPlan: [docs/plans/TASK-020-remarkable-draft.md](docs/plans/TASK-020-remarkable-draft.md)
+- Previous safe state: redakční commit66423b2 na origin/main, Productione2112775, pin a receipt sladěné. Žádné zprávy, pozvánky nebo registrační odpovědi.
+- Previous resume point: žádný další technický release krok; případné Danielovy textové korekce řešit na stejné kartě. Neopakovat upload ani pipeline.
+
+#### Done when
+
+- [x] Stránka a registrace publikované, běžná karta a prokliky v portálu fungují.
+- [x] Čas bez „českého času“, krkolomné obraty a nadpisy přeformulované na celé stránce.
+- [x] Program vychází z ukázek a otázek účastníků; dobrovolnost zachovaná.
+- [x] LP, popis v portálu, metadata sdílení i offline podklady jsou shodné.
+- [x] Commit, push, produkční readback a trvalá publikační vazba dokončené.
+
+- [x] Automatické Calendar/Meet pozvánky pro nové registrace zapnuté: scopes schválené, instalace a živý readback triggerů dokončené.
+
+#### Verification
+
+- [x] 13 nevizuálních kontraktů po redakci exit0; po následné opravě jediné vizitky cílený remarkable-draft exit0 a staged scanner exit0.
+- [x] Celé veřejné znění jednou nezávisle přečtené; bez nálezů.
+- [x] Nezávisle4/4 HTTP LP/events na obou produkčních hostech přesnýhash/MIME200; CTA, unique/free/visible event potvrzené.
+- [x] Production ID/source, config/receipt a matches_receipt=true nezávisle ověřené.
+- [x] Aktuální LP,1057 bundlehashů a79 chráněných root souborů po review beze změny.
+
+- [x] Živý JSON report po aktivaci potvrzuje všechny příznaky a triggery1+1; doručení do skutečné schránky je samostatně NOT TESTED.
+
+#### Evidence
+
+- Verifier: `/root/remarkable_invites_acceptance` — completed — VERIFIED
+- Rozsah verdiktu: konfigurace a aktivace. E2E PARTIALLY VERIFIED; skutečný submit a doručení NOT TESTED.
+- Post-review snapshot: nezměněn — 4 zdrojové SHA256 odpovídají source-snapshot-final.json; aktuální LP SHA25604f8b6ab458e38e7733e132dab4908e162d10a6137add80a75c8453c16fda08e; ostatní veřejné zdroje oproti předchozímu ověřenému vydání beze změny,1057 bundlehashů souhlasí.
+- ExecPlan: docs/plans/TASK-020-remarkable-draft.md
+- Produkce: https://mastertheflow.cz/show-and-tell/remarkable/ — e2112775-c03f-49cc-a7fe-61a3ff664f28, Production/main, commit66423b25fe3dd090fd784d25e026388e1194a55d.
+- Důkazy: /var/folders/cb/4kt0ckrd6mv7jm7vqncj0p2c0000gn/T/mtf-remarkable-copy-hxh6fuci — gate.log, source-snapshot.json, manifest.json, report-verified.json, release-result.json a public-http-evidence.json.
+- Trvalost: base/adopted_deployment a verified receipt odpovídají produkci; matches_receipt=true, mode=snapshot, notifications=false.
+- UI/vizuál a skutečné odeslání registrace: NOT TESTED. Samostatné e-mailové zprávy a zpětné hromadné pozvání mimo scope.
+
+
+- Lacova vizitka: „Mentální kouč, filmař a autor newsletteru Není kouč jako kouč“, doložená LinkedInem, vlastním webem a Forendors. Úzká nezávislá faktická i produkční acceptance VERIFIED. Důkazy /var/folders/cb/4kt0ckrd6mv7jm7vqncj0p2c0000gn/T/mtf-remarkable-bio-wejyibbg.
+
+
+- Pozvánky: konfigurace a aktivace VERIFIED; 23 syntetických kontraktů a 3 citlivostní mutace prošly. Živý report all true, triggery 2/1/1 a soukromí hostů potvrzené. E2E PARTIALLY VERIFIED pouze kvůli neprovedenému skutečnému submit/doručení. Verifier `/root/remarkable_invites_acceptance` completed. Nové důkazy /var/folders/cb/4kt0ckrd6mv7jm7vqncj0p2c0000gn/T/mtf-remarkable-invites-bwbs9shj.
+
+
+
+
+
+
+
+- Blocked: 2026-11-22 — skutečný test pozvánky čeká na Danielovu druhou vlastní e-mailovou adresu. Pořadatel daniel@gamrot.cz není běžný testovací host. Async dotaz je otevřený; žádná testovací odpověď se zatím neposlala.
+- Dokončená příprava: šest aktuálních organizačních MD a ZIP, oznámení, připomínka, návrhy pro Laca a vystupující, výběr ukázek a postup technické zkoušky. Zprávy neodeslané, záznam neslíbený; lidská domluva a skutečná zkouška čekají.
+- Git záloha: 47f9de6ebdd6a52d03aade9fbc9afebac440410b na origin/codex/task-020-remarkable-draft; remote SHA potvrzený. Staged secrets PASS pro5textovýchsouborů, task_git check PASS po commitu, worktree čistý. Cizí dirty main práce chráněná; žádný merge/deploy.
+- Nezávislá příprava: /root/remarkable_invites_acceptance — completed — VERIFIED. Šest MD/hashů a ZIP shodné; historická věta OAuth upřesněná a delta znovu ověřená.
+
+
+
+- Session closure: 2026-11-23 — Daniel přijal připravený výsledek („OK, perfektní“) a výslovně schválil závěrečný commit, push a uzavření session. Skutečné doručení, domluva vystupujících a technická zkouška zůstávají přijaté odložené body; test stále čeká na druhou vlastní adresu.
+- Podklady: master-the-flow/main commit3451412, deset připravených souborů pushnutých do origin/main. Obsahové SHA a ZIP parity souhlasí s dokončenou acceptance. Binární PNG odpovídá veřejné kartě; ZIP samostatně ověřený jako přesná kopie známých podkladů.
 
 ### TASK-018 — Záznam rozhovoru s Alexem a navazující materiály
 
@@ -266,6 +342,7 @@ _Žádné položky._
 
 ## Review
 
+
 ### TASK-019 — Stránka rozhovoru jako rozcestník k záznamu
 
 - Started: 2026-10-28
@@ -469,6 +546,7 @@ _Žádné položky._
 - Release této revize: neproveden; webové úpravy jsou zatím lokální.
 
 ## Done
+
 
 ### TASK-004 — Vyvážení rolí Daniela a Alexe v textu landing page
 
