@@ -1598,12 +1598,16 @@ function eventEndTs(ev) {
   return isNaN(ts) ? 0 : ts;
 }
 
+function isPastEvent(ev, now = Date.now()) {
+  return Boolean(ev.status) || eventEndTs(ev) < now;
+}
+
 function splitEvents(events) {
   const now = Date.now();
   const upcoming = [], past = [];
   for (const ev of events) {
     if (!ev || !ev.date) continue;
-    (ev.status || eventEndTs(ev) < now ? past : upcoming).push(ev);
+    (isPastEvent(ev, now) ? past : upcoming).push(ev);
   }
   upcoming.sort((a, b) => a.date.localeCompare(b.date) || (a.time_from || '').localeCompare(b.time_from || ''));
   past.sort((a, b) => b.date.localeCompare(a.date) || (b.time_from || '').localeCompare(a.time_from || ''));
@@ -1616,24 +1620,55 @@ function eventDateLabel(ev) {
   return s;
 }
 
-function eventBadge(ev) {
-  if (ev.status) return `<span class="event-badge event-badge-status">${esc(ev.status)}</span>`;
-  if (ev.is_paid) return `<span class="event-badge event-badge-paid">${esc(ev.price || 'Placené')}</span>`;
-  return `<span class="event-badge event-badge-free">Zdarma</span>`;
+function eventActionUrl(url) {
+  return typeof url === 'string' && (/^https?:\/\//i.test(url) || /^\/(?!\/)/.test(url)) ? url : null;
+}
+
+function eventActions(ev) {
+  const past = isPastEvent(ev);
+  const registration = eventActionUrl(ev.registration_url);
+  const registrationPage = eventActionUrl(ev.registration_page_url);
+  const recording = eventActionUrl(ev.recording_url);
+  return {
+    past,
+    cardRegistration: past ? null : registrationPage || registration,
+    registration: past ? null : registration || registrationPage,
+    recording,
+    recordingPurchase: past && !ev.status && ev.is_paid && !recording ? registration : null,
+  };
+}
+
+function eventRegistrationLabel(ev) {
+  return ev.is_paid ? 'Koupit / rezervovat' : 'Registrovat se';
+}
+
+function eventBadges(ev, actions) {
+  const badge = (kind, label) => `<span class="event-badge event-badge-${kind}">${esc(label)}</span>`;
+  const badges = [];
+  if (actions.past) {
+    badges.push(badge('status', ev.status || 'Proběhlo'));
+    if (actions.recording) badges.push(badge('recording', 'Záznam'));
+    if (actions.recordingPurchase) {
+      badges.push(badge('paid', ev.price ? `Záznam · ${ev.price}` : 'Placený záznam'));
+    }
+  } else {
+    badges.push(ev.is_paid ? badge('paid', ev.price || 'Placené') : badge('free', 'Zdarma'));
+  }
+  return `<div class="event-badges">${badges.join('')}</div>`;
 }
 
 function renderEventCardEl(ev) {
   const color = EVENT_TYPE_COLORS[ev.type] || 'var(--text-tertiary)';
-  const isUpcoming = eventEndTs(ev) >= Date.now();
-  const registrationTarget = ev.registration_page_url || ev.registration_url;
-  const registrationCta = isUpcoming && registrationTarget
-    ? `<a class="event-card-register" href="${esc(registrationTarget)}"${registrationTarget.startsWith('/') ? '' : ' target="_blank" rel="noopener noreferrer nofollow"'}>Registrovat se <span aria-hidden="true">→</span></a>`
+  const actions = eventActions(ev);
+  const target = actions.cardRegistration;
+  const registrationCta = target
+    ? `<a class="event-card-register" href="${esc(target)}"${target.startsWith('/') ? '' : ' target="_blank" rel="noopener noreferrer nofollow"'}>${eventRegistrationLabel(ev)} <span aria-hidden="true">→</span></a>`
     : '';
   return `
     <div class="card event-card${registrationCta ? ' event-card--registerable' : ''}" data-event-id="${esc(ev.id)}" role="article" tabindex="0" aria-label="${esc(ev.title)}">
       <div class="card-meta">
         <div class="card-meta-left"><span class="card-type" style="color:${color}">${esc(ev.type || 'AKCE')}</span></div>
-        ${eventBadge(ev)}
+        ${eventBadges(ev, actions)}
       </div>
       <div class="card-title">${esc(ev.title)}</div>
       ${ev.short ? `<div class="card-excerpt">${esc(ev.short)}</div>` : ''}
@@ -1693,36 +1728,30 @@ function renderProgram(program) {
   return `<div class="event-section"><h3>Program</h3><p>${esc(String(program)).replace(/\n/g, '<br>')}</p></div>`;
 }
 
-function eventCtaHtml(ev) {
-  const isPast = eventEndTs(ev) < Date.now();
-  const safe = u => (typeof u === 'string' && (/^https?:\/\//i.test(u) || /^\/(?!\/)/.test(u))) ? u : null;
-  const reg = safe(ev.registration_url);
-  const rec = safe(ev.recording_url);
-  const detail = safe(ev.detail_url);
+function eventCtaHtml(ev, actions) {
+  const { registration, recording, recordingPurchase } = actions;
+  const detail = eventActionUrl(ev.detail_url);
   const btns = [];
-  let buyShown = false;
-  if (!ev.status) {
-    if (!isPast && reg) {
-      btns.push(`<a class="event-cta event-cta-primary" href="${esc(reg)}" target="_blank" rel="noopener noreferrer nofollow">${ev.is_paid ? 'Koupit / rezervovat' : 'Registrovat se'}</a>`);
-      buyShown = true;
-    } else if (isPast && ev.is_paid && reg && !rec) {
-      btns.push(`<a class="event-cta event-cta-primary" href="${esc(reg)}" target="_blank" rel="noopener noreferrer nofollow">Koupit záznam</a>`);
-      buyShown = true;
-    }
+  if (registration) {
+    const attrs = registration.startsWith('/') ? '' : ' target="_blank" rel="noopener noreferrer nofollow"';
+    btns.push(`<a class="event-cta event-cta-primary" href="${esc(registration)}"${attrs}>${eventRegistrationLabel(ev)}</a>`);
   }
-  if (rec) btns.push(`<a class="event-cta event-cta-secondary" href="${esc(rec)}" target="_blank" rel="noopener noreferrer nofollow">Záznam</a>`);
-  if (detail) {
+  if (recordingPurchase) {
+    btns.push(`<a class="event-cta event-cta-primary" href="${esc(recordingPurchase)}" target="_blank" rel="noopener noreferrer nofollow">Koupit záznam</a>`);
+  }
+  if (recording) btns.push(`<a class="event-cta event-cta-secondary" href="${esc(recording)}" target="_blank" rel="noopener noreferrer nofollow">Záznam</a>`);
+  if (detail && detail !== registration) {
     const attrs = detail.startsWith('/') ? '' : ' target="_blank" rel="noopener noreferrer nofollow"';
     btns.push(`<a class="event-cta event-cta-secondary" href="${esc(detail)}"${attrs}>Detail akce</a>`);
   }
   btns.push('<button type="button" class="event-cta event-cta-secondary" data-share-event>Sdílet akci</button>');
 
   let html = '';
-  if (buyShown && ev.discount_code) {
+  if ((registration || recordingPurchase) && ev.discount_code) {
     html += `<div class="event-note">Slevový kód: <strong>${esc(ev.discount_code)}</strong> (zadejte ve Stripe)</div>`;
   }
-  if (btns.length) html += `<div class="event-cta-row">${btns.join('')}</div>`;
-  if (rec && ev.recording_password) {
+  html += `<div class="event-cta-row">${btns.join('')}</div>`;
+  if (recording && ev.recording_password) {
     html += `<div class="event-note">Heslo k záznamu: <strong>${esc(ev.recording_password)}</strong></div>`;
   }
   return html;
@@ -1741,14 +1770,15 @@ function showEvent(id) {
   trackEvent('event_view', { id });
   const color = EVENT_TYPE_COLORS[ev.type] || 'var(--text-tertiary)';
   const meta = [eventDateLabel(ev), ev.location].filter(Boolean).map(esc).join(' · ');
-  $('event-ov-meta').innerHTML = `<span class="card-type" style="color:${color}">${esc(ev.type || 'AKCE')}</span>${eventBadge(ev)}`;
+  const actions = eventActions(ev);
+  $('event-ov-meta').innerHTML = `<span class="card-type" style="color:${color}">${esc(ev.type || 'AKCE')}</span>${eventBadges(ev, actions)}`;
   $('event-ov-content').innerHTML = `
     <h2 id="event-ov-title" class="event-detail-title">${esc(ev.title)}</h2>
     <div class="event-detail-meta">${meta}</div>
     ${ev.description ? `<p class="event-detail-desc">${esc(ev.description).replace(/\n/g, '<br>')}</p>` : ''}
-    ${renderProgram(ev.program)}
+    ${eventCtaHtml(ev, actions)}
     ${renderCardLinks(ev)}
-    ${eventCtaHtml(ev)}`;
+    ${renderProgram(ev.program)}`;
   $('event-overlay-body').scrollTop = 0;
   $('event-ov-content').querySelector('[data-share-event]').addEventListener('click', () => shareEvent(ev));
   show('event-overlay');
