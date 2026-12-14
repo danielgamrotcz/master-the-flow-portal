@@ -1,4 +1,4 @@
-// Permanent event contract: the live event uses its own public Google registration.
+// Permanent event contract: the completed event has an archive and no registration CTA.
 // The local prototype and draft creator remain inert and separate from it.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -26,18 +26,26 @@ const live = JSON.parse(read('tools/remarkable-draft/registration-live.json'));
 assert.equal(live.published, true);
 assert.match(live.respondentUrl, /^https:\/\/docs\.google\.com\/forms\/d\/e\/[A-Za-z0-9_-]+\/viewform\?usp=header$/);
 for (const attr of ['og:image', 'twitter:image']) assert.ok(landing.includes(`"${attr}" content="https://mastertheflow.cz/event-cards/evt-2026-12-13-remarkable-v-praxi.png?v=`));
-assert.equal((landing.match(/Přihlásit se zdarma/g) || []).length, 2);
-assert.ok(landing.includes(live.respondentUrl));
+assert.doesNotMatch(landing, /Přihlásit se|#registrace|docs\.google\.com\/forms/);
+assert.ok(!landing.includes(live.respondentUrl));
+assert.match(landing, /<dt>Proběhlo<\/dt>/);
+assert.match(landing, /Časy odpovídají přepisu/);
 assert.doesNotMatch(landing, /pracovní náhled|registrační předloh/i);
 assert.ok(landing.includes('Neděle 13. prosince 2026'));
-assert.ok(landing.includes('9:00–10:30'));
 assert.doesNotMatch(landing, /českého času/);
 assert.ok(!landing.includes('den ještě potvrdíme'));
 for (const q of spec.questions) assert.ok(preview.replaceAll('\u00a0', ' ').includes(q.title), q.id);
 const events = JSON.parse(read('data/events.json')).events;
 const active = events.filter(event => event.id === 'evt-2026-12-13-remarkable-v-praxi');
 assert.equal(active.length, 1);
-assert.equal(active[0].registration_url, live.respondentUrl);
+assert.equal(active[0].status, 'Proběhlo');
+assert.equal(active[0].registration_url, null);
+assert.equal(active[0].registration_page_url, null);
+assert.equal(active[0].program.length, 9);
+assert.match(active[0].recording_url, /^https:\/\/drive\.google\.com\/file\/d\//);
+assert.ok(landing.includes(active[0].recording_url));
+assert.equal(active[0].links.length, 3);
+for (const link of active[0].links) assert.ok(landing.includes(link.url));
 assert.equal(active[0].is_paid, false);
 assert.equal(active[0].portal_hidden, false);
 assert.equal(active[0].detail_url, '/show-and-tell/remarkable/');
@@ -133,4 +141,4 @@ elements['usage-other'].checked = true;
 vm.runInNewContext(client, { document: { getElementById: id => elements[id], querySelectorAll: () => [] } });
 assert.equal(elements['usage-other-text'].disabled, false);
 assert.equal(elements['usage-other-text'].required, true);
-console.log('PASS reMarkable draft: unpublished creator, idempotency, branching, email validation, private preview, metadata and public event registration');
+console.log('PASS reMarkable draft: unpublished creator, idempotency, branching, email validation, private preview, metadata and public replay without registration');

@@ -9,42 +9,70 @@
       "time_from": "09:00",
       "time_to": "10:30",
       "location": "Online",
-      "short": "Ukažte, jak používáte reMarkable, nebo se přijďte inspirovat. Program sestavíme z vašich ukázek a otázek.",
-      "description": "Online setkání Master the Flow o reMarkable. Přijďte ukázat, jak ho používáte, nebo se inspirovat ostatními. Program sestavíme podle vašich nabídek a otázek. Začneme zkušenostmi s výběrem tabletu, ukázky seřadíme od jednoduchých po složitější a průběžně bude čas na dotazy. Vlastní ukázka je dobrovolná. Setkání vedou Daniel Gamrot a Laco Bittner. Zdarma pro všechny, včetně lidí mimo Master the Flow.",
+      "short": "Záznam a doslovný přepis Show & Tell o reMarkable. Šablony, plánování dne, ruční poznámky v Obsidianu a osobní ranní noviny.",
+      "description": "Jak si na reMarkable naplánovat den, navrhnout vlastní šablonu, dostat rukopis a zvýraznění z knih do Obsidianu nebo si na tabletu číst osobní ranní noviny. Součástí záznamu jsou i ukázky práce s Claude Code, přípravy na certifikaci a lektorských taháků. Časy ukázek odkazují na doslovný přepis.",
       "program": [
         {
-          "time": "09:00–09:10",
-          "label": "Proč reMarkable a podle čeho vybírat tablet"
+          "time": "00:08:16–00:12:23",
+          "label": "reMarkable Move a psaní na rozkládacím telefonu"
         },
         {
-          "time": "09:10–10:12",
-          "label": "Vaše ukázky a otázky, od jednoduchých po složitější"
+          "time": "00:12:23–00:29:44",
+          "label": "Vlastní šablony, jejich registrace a Developer mód"
         },
         {
-          "time": "10:12–10:27",
-          "label": "Další příklady použití reMarkable"
+          "time": "00:29:44–00:55:49",
+          "label": "reMarkable s Claude Code, revize textu a příprava na certifikaci ICF"
         },
         {
-          "time": "10:27–10:30",
-          "label": "Závěr"
+          "time": "00:55:49–01:04:24",
+          "label": "Ruční poznámky přes štítek do druhého mozku"
+        },
+        {
+          "time": "01:04:39–01:14:06",
+          "label": "Zvýraznění z e-knih do Obsidianu přes Scribble Sync"
+        },
+        {
+          "time": "01:14:06–01:27:56",
+          "label": "Plánování dne pomocí šablony Šnek neboli Spiral Dex"
+        },
+        {
+          "time": "01:27:56–01:30:57",
+          "label": "Osobní ranní noviny"
+        },
+        {
+          "time": "01:31:50–01:42:09",
+          "label": "Morning Digest, přepis rukopisu do Obsidianu a lektorské taháky na Move"
+        },
+        {
+          "time": "01:42:09–01:54:13",
+          "label": "Čtení článků, stylusy a zkušenosti s tabletem v zimě"
         }
       ],
-      "registration_url": "https://docs.google.com/forms/d/e/1FAIpQLScLzrPoUPiEiuSTQ1JpHssVlpp-gxy11VM6Uc51E1IbE4mWGw/viewform?usp=header",
-      "registration_page_url": "/show-and-tell/remarkable/",
+      "registration_url": null,
+      "registration_page_url": null,
       "portal_hidden": false,
       "is_paid": false,
       "price": null,
       "discount_code": null,
       "detail_url": "/show-and-tell/remarkable/",
-      "recording_url": null,
+      "recording_url": "https://drive.google.com/file/d/1OUm7BO7jazgYQmap5OHWDMKGTXqaS0F2/view",
       "recording_password": null,
       "links": [
         {
-          "url": "https://mastertheflow.cz/show-and-tell/remarkable/",
-          "label": "Program a registrace"
+          "url": "https://drive.google.com/file/d/1zh_j9bQdwZmFEgBPBWIZEnZaaLqc4T-6/view",
+          "label": "Doslovný přepis (Markdown)"
+        },
+        {
+          "url": "https://drive.google.com/file/d/14KIG6Fzpb66ntOQ75eBi_tfJaPsDMkxF/view",
+          "label": "Přehled ukázek s časy"
+        },
+        {
+          "url": "https://drive.google.com/drive/folders/1wSMSQH3lxKjLPI7j-OwQYltq5huRio78",
+          "label": "Záznam a podklady na Disku"
         }
       ],
-      "status": null
+      "status": "Proběhlo"
     },
     {
       "id": "evt-2026-10-21-vibe-coding-nezacina-promptem",
